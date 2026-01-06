@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickConnect | WhatsApp Business Solutions</title>
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #25D366;
+            --primary-dark: #128C7E;
+            --secondary: #075E54;
+            --light: #f8f9fa;
+            --dark: #202020;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .logo i {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--gray);
+        }
+
+        /* WhatsApp Buttons Section */
+        .whatsapp-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .whatsapp-btn {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 2px solid transparent;
+            text-align: center;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .whatsapp-btn i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .whatsapp-btn h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .whatsapp-btn p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        /* Custom Message Section */
+        .custom-message {
+            background-color: var(--light-gray);
+            padding: 80px 0;
+        }
+
+        .custom-form {
+            background-color: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .phone-input {
+            display: flex;
+            align-items: center;
+        }
+
+        .phone-input span {
+            background-color: var(--light-gray);
+            padding: 12px 15px;
+            border: 2px solid var(--light-gray);
+            border-right: none;
+            border-radius: 8px 0 0 8px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .phone-input input {
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            line-height: 50px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .step h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .footer-column p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .buttons-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .steps {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .step {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 70px 0;
+            }
+
+            .whatsapp-section, .custom-message, .how-it-works {
+                padding: 60px 0;
+            }
+
+            .custom-form {
+                padding: 25px;
+            }
+
+            .buttons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>QuickConnect</span>
+                </div>
+                <div class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#whatsapp-buttons">WhatsApp Buttons</a></li>
+                    <li><a href="#custom-message">Custom Message</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Connect With Customers Instantly via WhatsApp</h1>
+            <p>Increase customer engagement and conversions with our ready-to-use WhatsApp automation buttons. Let customers message you with just one click.</p>
+            <a href="#whatsapp-buttons" class="btn">Explore WhatsApp Buttons <i class="fas fa-arrow-down"></i></a>
+        </div>
+    </section>
+
+    <!-- WhatsApp Buttons Section -->
+    <section class="whatsapp-section" id="whatsapp-buttons">
+        <div class="container">
+            <div class="section-title">
+                <h2>One-Click WhatsApp Buttons</h2>
+                <p>Pre-configured buttons that open WhatsApp with pre-filled messages. Perfect for businesses that want to make it easy for customers to contact them.</p>
+            </div>
+
+            <div class="buttons-grid">
+                <!-- Button 1 -->
+                <div class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>General Inquiry</h3>
+                    <p>Customers can send a general question about your products or services.</p>
+                    <a href="https://wa.me/2348119825334?text=Hi,%20I%20have%20a%20general%20question%20about%20your%20services" target="_blank" class="btn">
+                        <i class="fab fa-whatsapp"></i> Send Inquiry
+                    </a>
+                </div>
+
+                <!-- Button 2 -->
+                <div class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>Request Quote</h3>
+                    <p>Let customers easily request a quote for your products or services.</p>
+                    <a href="https://wa.me/2348119825334?text=Hello,%20I%27d%20like%20to%20request%20a%20quote%20for%20your%20products" target="_blank" class="btn">
+                        <i class="fab fa-whatsapp"></i> Get Quote
+                    </a>
+                </div>
+
+                <!-- Button 3 -->
+                <div class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>Book Appointment</h3>
+                    <p>Allow customers to quickly book appointments or consultations.</p>
+                    <a href="https://wa.me/2348119825334?text=Hi,%20I%27d%20like%20to%20book%20an%20appointment%20with%20you" target="_blank" class="btn">
+                        <i class="fab fa-whatsapp"></i> Book Now
+                    </a>
+                </div>
+
+                <!-- Button 4 -->
+                <div class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>Customer Support</h3>
+                    <p>Provide quick access to customer support via WhatsApp.</p>
+                    <a href="https://wa.me/2348119825334?text=Hello%20Support%20Team,%20I%20need%20help%20with%20my%20order" target="_blank" class="btn">
+                        <i class="fab fa-whatsapp"></i> Get Help
+                    </a>
+                </div>
+
+                <!-- Button 5 -->
+                <div class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>Place Order</h3>
+                    <p>Customers can place orders directly through WhatsApp.</p>
+                    <a href="https://wa.me/2348119825334?text=I%27d%20like%20to%20place%20an%20order%20for%20the%20following%20items:" target="_blank" class="btn">
+                        <i class="fab fa-whatsapp"></i> Order Now
+                    </a>
+                </div>
+
+                <!-- Button 6 -->
+                <div class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>Product Inquiry</h3>
+                    <p>Specific questions about a product? Let customers ask directly.</p>
+                    <a href="https://wa.me/2348119825334?text=Hi,%20I%20have%20a%20question%20about%20your%20[Product%20Name]" target="_blank" class="btn">
+                        <i class="fab fa-whatsapp"></i> Ask About Product
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Message Section -->
+    <section class="custom-message" id="custom-message">
+        <div class="container">
+            <div class="section-title">
+                <h2>Create Custom WhatsApp Message</h2>
+                <p>Generate your own WhatsApp link with a custom message for your specific needs.</p>
+            </div>
+
+            <div class="custom-form">
+                <form id="whatsappForm">
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number </label>
+                        <div class="phone-input">
+                            <span>+</span>
+                            <input type="tel" id="phoneNumber" placeholder="2348119825334" value="2348119825334" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="messageType">Message Type</label>
+                        <select id="messageType">
+                            <option value="custom">Custom Message</option>
+                            <option value="inquiry">General Inquiry</option>
+                            <option value="quote">Request Quote</option>
+                            <option value="appointment">Book Appointment</option>
+                            <option value="support">Customer Support</option>
+                            <option value="order">Place Order</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customMessage">Your Message</label>
+                        <textarea id="customMessage" placeholder="Type your message here...">Hello, I'm interested in your services and would like to know more details.</textarea>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%;">
+                        <i class="fab fa-whatsapp"></i> Generate WhatsApp Link
+                    </button>
+                </form>
+
+                <div id="generatedLink" style="margin-top: 30px; display: none;">
+                    <h3 style="margin-bottom: 15px; color: var(--secondary);">Your WhatsApp Link:</h3>
+                    <div style="background-color: var(--light-gray); padding: 15px; border-radius: 8px; word-break: break-all; margin-bottom: 15px;">
+                        <a href="#" id="whatsappLink" target="_blank" style="color: var(--primary); font-weight: 500;"></a>
+                    </div>
+                    <p style="color: var(--gray); font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i> Click the link above to open WhatsApp with your pre-filled message.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>How WhatsApp Automation Works</h2>
+                <p>Simple integration that helps businesses connect with customers faster.</p>
+            </div>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Add Button to Website</h3>
+                    <p>Place a WhatsApp button with a pre-filled message on your landing page or website.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Customer Clicks Button</h3>
+                    <p>Visitors click the button, which opens WhatsApp with your business number and a ready message.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Instant Communication</h3>
+                    <p>Customer sends the message with one tap, starting a conversation with your business instantly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>QuickConnect</h3>
+                    <p>We help businesses connect with customers faster through WhatsApp automation solutions.</p>
+                    <div style="margin-top: 20px;">
+                        <a href="#" class="btn" style="background-color: var(--primary-dark);">
+                            <i class="fab fa-whatsapp"></i> Contact Us
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#whatsapp-buttons">WhatsApp Buttons</a></li>
+                        <li><a href="#custom-message">Custom Message</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone" style="margin-right: 10px;"></i> +234 811982-5334</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> Ktaofeek015@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> 33B Camorn Road Ikoyi Lagos </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023 QuickConnect. All rights reserved. | WhatsApp is a trademark of WhatsApp Inc.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // WhatsApp Link Generator
+        const whatsappForm = document.getElementById('whatsappForm');
+        const generatedLink = document.getElementById('generatedLink');
+        const whatsappLink = document.getElementById('whatsappLink');
+
+        whatsappForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const phoneNumber = document.getElementById('phoneNumber').value;
+            const messageType = document.getElementById('messageType').value;
+            const customMessage = document.getElementById('customMessage').value;
+            
+            // Predefined messages based on type
+            let message = customMessage;
+            
+            if (messageType !== 'custom') {
+                const messages = {
+                    'inquiry': 'Hi, I have a general inquiry about your services.',
+                    'quote': 'Hello, I would like to request a quote for your products.',
+                    'appointment': 'Hi, I\'d like to book an appointment with you.',
+                    'support': 'Hello Support Team, I need help with my order.',
+                    'order': 'I\'d like to place an order for the following items:'
+                };
+                message = messages[messageType];
+            }
+            
+            // Encode the message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Create WhatsApp URL
+            const url = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            // Display the generated link
+            whatsappLink.href = url;
+            whatsappLink.textContent = url;
+            generatedLink.style.display = 'block';
+            
+            // Smooth scroll to the generated link
+            generatedLink.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        // Update message when message type changes
+        document.getElementById('messageType').addEventListener('change', function() {
+            const messageType = this.value;
+            const customMessage = document.getElementById('customMessage');
+            
+            const messages = {
+                'custom': 'Hello, I\'m interested in your services and would like to know more details.',
+                'inquiry': 'Hi, I have a general inquiry about your services.',
+                'quote': 'Hello, I would like to request a quote for your products.',
+                'appointment': 'Hi, I\'d like to book an appointment with you.',
+                'support': 'Hello Support Team, I need help with my order.',
+                'order': 'I\'d like to place an order for the following items:'
+            };
+            
+            if (messageType !== 'custom') {
+                customMessage.value = messages[messageType];
+            } else {
+                customMessage.value = messages['custom'];
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
